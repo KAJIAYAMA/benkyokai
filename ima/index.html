@@ -54,7 +54,7 @@ input:focus{outline:0;border-color:#d9a441;box-shadow:0 0 0 3px rgba(217,164,65,
  load();setInterval(function(){if(!u)load()},20000);
  $('f').addEventListener('submit',function(e){
   e.preventDefault();$('go').disabled=true;$('go').textContent='Zoomを開いています…';
-  var b=new URLSearchParams({free1:day2()?'1/4（月）だけ参加':'両日参加する',name:$('n').value,mail:$('e').value,rid:'',mtid:'Tldi4cSBm6EF'}),d=0;
+  var b=new URLSearchParams({free1:day2()?'1/4（月）だけ参加':'両日参加する',name:$('n').value,mail:$('e').value,rid:'',mtid:/[?&]from=roy/.test(location.search)?'AubMDwgErX9D':'Tldi4cSBm6EF'}),d=0;
   function go(){if(d)return;d=1;location.href=u;setTimeout(function(){$('go').disabled=false;$('go').textContent='今すぐZoomに入る ▶'},4000)}
   fetch('https://utage-system.com/r/Dfjwm9SuTzsp/store',{method:'POST',mode:'no-cors',keepalive:true,body:b}).then(go,go);setTimeout(go,3500)});
 })();
